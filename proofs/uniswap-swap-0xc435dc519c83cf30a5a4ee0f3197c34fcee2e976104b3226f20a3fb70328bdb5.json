@@ -1,0 +1,77 @@
+{
+  "kind": "bestex.uniswap-v4-swap-proof",
+  "createdAt": "2026-12-06T04:55:49.138Z",
+  "chainId": 1301,
+  "explorerUrl": "https://sepolia.uniscan.xyz/tx/0xc435dc519c83cf30a5a4ee0f3197c34fcee2e976104b3226f20a3fb70328bdb5",
+  "committed": {
+    "deadline": "1796533180",
+    "actions": "0x060c0e",
+    "swap": {
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x31d0220469e10c4E71834a79b1f276d740d3768F",
+        "fee": 3000,
+        "tickSpacing": 60,
+        "hooks": "0x0000000000000000000000000000000000000000"
+      },
+      "zeroForOne": true,
+      "amountIn": "1000000000000000",
+      "amountOutMinimum": "3923860",
+      "minHopPriceX36": "0",
+      "hookData": "0x"
+    },
+    "settle": {
+      "currency": "0x0000000000000000000000000000000000000000",
+      "maxAmount": "1000000000000000"
+    },
+    "take": {
+      "currency": "0x31d0220469e10c4E71834a79b1f276d740d3768F",
+      "recipient": "0x2bC29a55Aa361DD07f913Bbec0dC5189f361a437",
+      "amount": "0"
+    }
+  },
+  "recipientUsdcAtBlockBefore": "0",
+  "recipientUsdcAtBlock": "3943578",
+  "verification": {
+    "pass": true,
+    "reasons": [],
+    "txHash": "0xc435dc519c83cf30a5a4ee0f3197c34fcee2e976104b3226f20a3fb70328bdb5",
+    "blockNumber": "69680458",
+    "blockTimestamp": "1796532886",
+    "status": "success",
+    "executor": "0x2fb4777e4901818bfa1e08be30cf4a736cf618e0",
+    "recipient": "0x2bC29a55Aa361DD07f913Bbec0dC5189f361a437",
+    "amountIn": "1000000000000000",
+    "delivered": "3943578",
+    "minOut": "3923860",
+    "swapEvent": {
+      "poolId": "0x1927686e9757bb312fc499e480536d466c788dcdc86a1b62c82643157f05b603",
+      "sender": "0xDf38F24fE153761634Be942F9d859f3DBA857E95",
+      "amount0": "-1000000000000000",
+      "amount1": "3943578",
+      "sqrtPriceX96": "4982819022504398892342421",
+      "liquidity": "6424328106239152",
+      "tick": -193492,
+      "fee": 3000,
+      "logIndex": 0
+    },
+    "benchmark": {
+      "method": "V4Quoter.quoteExactInputSingle at block N-1",
+      "blockNumber": "69680457",
+      "quoteOut": "3943578",
+      "midPriceIdealOut": "3943616",
+      "sqrtPriceX96": "4982867656766123824996934",
+      "liquidity": "6424328106239152",
+      "priceImpactBps": 0
+    },
+    "shortfallBps": 0,
+    "toleranceBps": 50,
+    "costs": {
+      "gasUsed": "127181",
+      "effectiveGasPrice": "1500000",
+      "l2FeeWei": "190771500000",
+      "l1FeeWei": "21253078",
+      "totalFeeWei": "190792753078"
+    }
+  }
+}

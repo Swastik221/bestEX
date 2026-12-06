@@ -1,0 +1,18 @@
+{
+  "kind": "bestex.hedera-x402-proof",
+  "createdAt": "2026-12-06T04:26:42.015Z",
+  "x402Version": 2,
+  "scheme": "exact",
+  "network": "hedera:testnet",
+  "facilitator": "https://x402.org/facilitator",
+  "facilitatorFeePayer": "0.0.9185802",
+  "asset": "0.0.429274",
+  "amountAtomic": "10000",
+  "amountUsdc": "0.01",
+  "payer": "0.0.11756489",
+  "payTo": "0.0.11756491",
+  "transactionId": "0.0.9185802@1796531191.501841204",
+  "consensusTimestamp": "1796531198.883956883",
+  "ledgerResult": "SUCCESS",
+  "hashscanUrl": "https://hashscan.io/testnet/transaction/1796531198.883956883"
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "bestex.hedera-x402-job-proof",
+  "createdAt": "2026-12-06T04:26:51.575Z",
+  "jobId": "54c8fa4f-d9b8-442f-ac61-308d0aaaadd7",
+  "simulatedSteps": [
+    "BIDDING",
+    "SELECTED",
+    "EXECUTING",
+    "VERIFYING"
+  ],
+  "finalState": "COMPLETED",
+  "settlement": {
+    "transactionId": "0.0.9185802@1796531203.618993785",
+    "consensusTimestamp": "1796531208.529849104",
+    "ledgerResult": "SUCCESS",
+    "hashscanUrl": "https://hashscan.io/testnet/transaction/1796531208.529849104",
+    "amountAtomic": "10000",
+    "asset": "0.0.429274",
+    "payer": "0.0.11756489",
+    "payTo": "0.0.11756491",
+    "facilitator": "https://x402.org/facilitator"
+  },
+  "events": [
+    {
+      "kind": "created",
+      "from": null,
+      "to": "CREATED",
+      "at": "2026-12-06T04:26:46.692Z"
+    },
+    {
+      "kind": "transition",
+      "from": "CREATED",
+      "to": "BIDDING",
+      "at": "2026-12-06T04:26:46.693Z"
+    },
+    {
+      "kind": "transition",
+      "from": "BIDDING",
+      "to": "SELECTED",
+      "at": "2026-12-06T04:26:46.694Z"
+    },
+    {
+      "kind": "transition",
+      "from": "SELECTED",
+      "to": "EXECUTING",
+      "at": "2026-12-06T04:26:46.694Z"
+    },
+    {
+      "kind": "transition",
+      "from": "EXECUTING",
+      "to": "VERIFYING",
+      "at": "2026-12-06T04:26:46.694Z"
+    },
+    {
+      "kind": "transition",
+      "from": "VERIFYING",
+      "to": "SETTLING",
+      "at": "2026-12-06T04:26:46.694Z"
+    },
+    {
+      "kind": "settlement_submitted",
+      "from": null,
+      "to": null,
+      "at": "2026-12-06T04:26:49.172Z"
+    },
+    {
+      "kind": "settled",
+      "from": "SETTLING",
+      "to": "COMPLETED",
+      "at": "2026-12-06T04:26:51.570Z"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "kind": "bestex.e2e-job-proof",
+  "jobId": "378db0fb-dfbe-46cb-af04-fbdf5f00a159",
+  "finalState": "COMPLETED",
+  "request": {
+    "tokenIn": "ETH",
+    "tokenOut": "USDC",
+    "amountInWei": "1000000000000000",
+    "maxFeeAtomic": "50000",
+    "maxSlippageBps": 100,
+    "recipient": "0x2bC29a55Aa361DD07f913Bbec0dC5189f361a437"
+  },
+  "auction": {
+    "benchmarkBlock": "69681186",
+    "benchmarkQuoteOut": "3943501",
+    "strategy": "simulated (deterministic pricing rules)",
+    "bids": [
+      {
+        "agentId": "agent-1",
+        "rank": 1,
+        "feeAtomic": "18943",
+        "expectedAmountOut": "3943501",
+        "minAmountOut": "3931670",
+        "reliabilityBps": 8000,
+        "score": "3134914",
+        "eligible": true
+      },
+      {
+        "agentId": "agent-2",
+        "rank": 2,
+        "feeAtomic": "9971",
+        "expectedAmountOut": "3943501",
+        "minAmountOut": "3904065",
+        "reliabilityBps": 8000,
+        "score": "3131049",
+        "eligible": true
+      },
+      {
+        "agentId": "agent-3",
+        "rank": 3,
+        "feeAtomic": "35915",
+        "expectedAmountOut": "3943501",
+        "minAmountOut": "3941529",
+        "reliabilityBps": 8000,
+        "score": "3125280",
+        "eligible": true
+      }
+    ],
+    "winner": "agent-1",
+    "authorizedBy": "operator (approved in chat)"
+  },
+  "execution": {
+    "chainId": 1301,
+    "txHash": "0x58fb86a803fb14a680b0e1a66dbb4121b6320a1f5950ea9fec84fc3e4416e8ba",
+    "block": "69681202",
+    "executor": "0x2fB4777e4901818bFA1e08Be30CF4A736CF618E0",
+    "recipient": "0x2bC29a55Aa361DD07f913Bbec0dC5189f361a437",
+    "minAmountOut": "3931670",
+    "explorer": "https://sepolia.uniscan.xyz/tx/0x58fb86a803fb14a680b0e1a66dbb4121b6320a1f5950ea9fec84fc3e4416e8ba"
+  },
+  "verification": {
+    "pass": true,
+    "delivered": "3943501",
+    "benchmark_out": "3943501",
+    "benchmark_block": "69681201",
+    "shortfall_bps": 0,
+    "price_impact_bps": 0,
+    "total_fee_wei": "165146079182"
+  },
+  "settlement": {
+    "network": "hedera:testnet",
+    "transactionId": "0.0.9185802@1796533642.712535697",
+    "consensusTimestamp": "1796533648.563060104",
+    "asset": "0.0.429274",
+    "amountAtomic": "18943",
+    "payer": "0.0.11756489",
+    "payTo": "0.0.11756491",
+    "ledgerResult": "SUCCESS",
+    "hashscanUrl": "https://hashscan.io/testnet/transaction/1796533648.563060104",
+    "facilitator": "https://x402.org/facilitator"
+  },
+  "events": [
+    {
+      "kind": "created",
+      "from": null,
+      "to": "CREATED",
+      "at": "2026-12-06T05:06:55.539Z"
+    },
+    {
+      "kind": "auction_opened",
+      "from": "CREATED",
+      "to": "BIDDING",
+      "at": "2026-12-06T05:06:56.880Z"
+    },
+    {
+      "kind": "bid_submitted",
+      "from": null,
+      "to": null,
+      "at": "2026-12-06T05:06:57.855Z"
+    },
+    {
+      "kind": "bid_submitted",
+      "from": null,
+      "to": null,
+      "at": "2026-12-06T05:06:57.857Z"
+    },
+    {
+      "kind": "bid_submitted",
+      "from": null,
+      "to": null,
+      "at": "2026-12-06T05:06:57.859Z"
+    },
+    {
+      "kind": "winner_selected",
+      "from": "BIDDING",
+      "to": "SELECTED",
+      "at": "2026-12-06T05:07:00.191Z"
+    },
+    {
+      "kind": "execution_started",
+      "from": "SELECTED",
+      "to": "EXECUTING",
+      "at": "2026-12-06T05:07:05.052Z"
+    },
+    {
+      "kind": "tx_submitted",
+      "from": null,
+      "to": null,
+      "at": "2026-12-06T05:07:09.635Z"
+    },
+    {
+      "kind": "tx_mined",
+      "from": "EXECUTING",
+      "to": "VERIFYING",
+      "at": "2026-12-06T05:07:12.158Z"
+    },
+    {
+      "kind": "verified",
+      "from": "VERIFYING",
+      "to": "SETTLING",
+      "at": "2026-12-06T05:07:19.328Z"
+    },
+    {
+      "kind": "settlement_submitted",
+      "from": null,
+      "to": null,
+      "at": "2026-12-06T05:07:29.376Z"
+    },
+    {
+      "kind": "settled",
+      "from": "SETTLING",
+      "to": "COMPLETED",
+      "at": "2026-12-06T05:07:31.825Z"
+    }
+  ],
+  "note": "Execution (Unichain Sepolia) and settlement (Hedera testnet) are sequential, not atomic. Agent fronted the input from its own inventory."
+}

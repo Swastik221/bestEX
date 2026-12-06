@@ -1,0 +1,48 @@
+{
+  "name": "bestex",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "hedera:keygen": "tsx scripts/hedera/setup.ts keygen",
+    "hedera:provision": "tsx scripts/hedera/setup.ts provision",
+    "hedera:status": "tsx scripts/hedera/setup.ts status",
+    "hedera:proof": "tsx scripts/hedera/x402-proof.ts",
+    "test": "vitest run",
+    "hedera:proof:job": "tsx scripts/hedera/x402-job-proof.ts",
+    "evm:keygen": "tsx scripts/evm/keygen.ts",
+    "uniswap:validate": "tsx scripts/uniswap/validate.ts",
+    "uniswap:swap": "tsx scripts/uniswap/swap-proof.ts",
+    "evm:bridge": "tsx scripts/evm/bridge-to-unichain.ts",
+    "evm:topup": "tsx scripts/evm/topup-agents.ts"
+  },
+  "dependencies": {
+    "@hiero-ledger/sdk": "2.90.1",
+    "@libsql/client": "0.18.0",
+    "@x402/core": "2.33.0",
+    "@x402/fetch": "2.33.0",
+    "@x402/hedera": "2.33.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.58.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@12.3.4"
+}
