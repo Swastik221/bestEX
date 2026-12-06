@@ -3,6 +3,7 @@
  * works against a hosted libSQL/Turso URL for deployment. Server-only.
  */
 import { createClient, type Client } from "@libsql/client";
+import { ConfigError, isProduction, readEnv, type ConfigProblem } from "../config/env";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
@@ -118,8 +119,51 @@ export async function migrate(db: Client): Promise<void> {
 
 let shared: Promise<Client> | null = null;
 
+const LOCAL_FALLBACK = "file:data/bestex.db";
+const SCHEMES = ["libsql:", "https:", "http:", "wss:", "ws:", "file:"];
+
+/**
+ * Resolves the database URL. Outside production an unset DATABASE_URL falls
+ * back to the local SQLite file; in production it is a configuration error
+ * (a serverless filesystem is read-only and the local file is not deployed).
+ */
 export function databaseUrl(): string {
-  return process.env.DATABASE_URL?.trim() || "file:data/bestex.db";
+  const url = readEnv("DATABASE_URL");
+  if (!url) {
+    if (isProduction()) {
+      throw new ConfigError("DATABASE_URL", "missing", "is not set; refusing to fall back to the local SQLite file in production");
+    }
+    return LOCAL_FALLBACK;
+  }
+  const scheme = url.slice(0, url.indexOf(":") + 1).toLowerCase();
+  if (!SCHEMES.includes(scheme)) {
+    throw new ConfigError("DATABASE_URL", "invalid", `has unsupported scheme "${scheme || "none"}" (expected libsql:, https: or file:)`);
+  }
+  if (scheme !== "file:" && /\.turso\.io(?::\d+)?(?:\/|$)/i.test(url) && !readEnv("DATABASE_AUTH_TOKEN")) {
+    throw new ConfigError("DATABASE_AUTH_TOKEN", "missing", "is not set but DATABASE_URL points at Turso, which requires it");
+  }
+  return url;
+}
+
+/** Problems with the database configuration, as names and kinds only. */
+export function databaseConfigProblems(): ConfigProblem[] {
+  try {
+    databaseUrl();
+    return [];
+  } catch (err) {
+    return err instanceof ConfigError ? [{ variable: err.variable, problem: err.problem }] : [];
+  }
+}
+
+/** Target description safe to log: scheme + host (or file path). Never the token. */
+function describeTarget(url: string): string {
+  if (url.startsWith("file:")) return url;
+  try {
+    const u = new URL(url);
+    return `${u.protocol}//${u.host}`;
+  } catch {
+    return "(unparseable url)";
+  }
 }
 
 /** Process-wide client, migrated on first use. */
@@ -127,9 +171,16 @@ export function getDb(): Promise<Client> {
   if (!shared) {
     shared = (async () => {
       const url = databaseUrl();
+      const authToken = readEnv("DATABASE_AUTH_TOKEN");
+      console.info(`[db] connecting to ${describeTarget(url)} (auth token: ${authToken ? "set" : "not set"})`);
       if (url.startsWith("file:")) mkdirSync(dirname(url.slice("file:".length)), { recursive: true });
-      const db = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || undefined });
-      await migrate(db);
+      const db = createClient({ url, authToken });
+      try {
+        await migrate(db);
+      } catch (err) {
+        console.error(`[db] schema check failed on ${describeTarget(url)}: ${err instanceof Error ? err.message : String(err)}`);
+        throw err;
+      }
       return db;
     })().catch((err) => {
       shared = null;

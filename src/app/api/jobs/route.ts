@@ -4,13 +4,18 @@ import { buyerEvmAddress } from "@/lib/agents/registry";
 import { getDb } from "@/lib/db/client";
 import { usdcToAtomic } from "@/lib/hedera/constants";
 import { operatorError } from "@/lib/http/operator";
+import { serverErrorResponse } from "@/lib/http/server-error";
 import { getJobDetail, listJobSummaries } from "@/lib/jobs/view";
 import { createLivePorts } from "@/lib/orchestrator/live-ports";
 import { createSwapJob, runAuction } from "@/lib/orchestrator/orchestrator";
 
 export async function GET() {
   await connection();
-  return Response.json({ jobs: await listJobSummaries(await getDb()) }, { headers: { "cache-control": "no-store" } });
+  try {
+    return Response.json({ jobs: await listJobSummaries(await getDb()) }, { headers: { "cache-control": "no-store" } });
+  } catch (err) {
+    return serverErrorResponse("GET /api/jobs", err);
+  }
 }
 
 /**
