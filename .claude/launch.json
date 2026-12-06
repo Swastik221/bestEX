@@ -1,6 +1,26 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "bestex-dev", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 3000 }
+    {
+      "name": "bestex-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "request-flow-test",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "DATABASE_URL=file:/private/tmp/claude-501/s/712479951755/scratchpad/ui-test.db",
+        "OPERATOR_TOKEN=local-test-operator-token",
+        "pnpm",
+        "dev",
+        "-p",
+        "3103"
+      ],
+      "port": 3103
+    }
   ]
 }

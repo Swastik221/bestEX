@@ -7,6 +7,8 @@ import { links, shortHex, usdc } from "@/lib/format";
 import { ScanlineOverlay } from "../fx/Motion";
 import { AgentCards } from "./AgentCards";
 import { Colophon } from "./Colophon";
+import { CreateSwapRequest } from "./CreateSwapRequest";
+import { ExecutionControls } from "./ExecutionControls";
 import { Hero } from "./Hero";
 import { JobDetail } from "./JobDetail";
 import { JobList } from "./JobList";
@@ -17,8 +19,8 @@ import { ExtLink, SectionHead } from "./ui";
 
 const POLL_MS = 8_000;
 
-/** Polls a read-only JSON endpoint; keeps the last good payload if a poll fails. */
-function usePoll<T>(url: string | null) {
+/** Polls a read-only JSON endpoint; keeps the last good payload if a poll fails. Bump `refreshKey` to reload now. */
+function usePoll<T>(url: string | null, refreshKey = 0) {
   const [state, setState] = useState<{ data: T | null; error: string | null; at: number | null }>({ data: null, error: null, at: null });
   useEffect(() => {
     if (!url) return;
@@ -41,7 +43,7 @@ function usePoll<T>(url: string | null) {
       ctrl.abort();
       clearInterval(id);
     };
-  }, [url]);
+  }, [url, refreshKey]);
   return state;
 }
 
@@ -62,12 +64,22 @@ function useNow(ms = 1_000) {
 
 export function Dashboard() {
   const now = useNow();
-  const dash = usePoll<DashboardData>("/api/dashboard");
+  const [refreshKey, setRefreshKey] = useState(0);
+  const refresh = () => setRefreshKey((k) => k + 1);
+  // Operator token: memory only (never persisted, never rendered back).
+  const [operatorToken, setOperatorToken] = useState("");
+  const dash = usePoll<DashboardData>("/api/dashboard", refreshKey);
   const [picked, setPicked] = useState<string | null>(null);
   const jobs = dash.data?.jobs ?? [];
   const selectedId = picked ?? jobs.find((j) => j.state === "COMPLETED")?.id ?? jobs[0]?.id ?? null;
   const selectedJob = jobs.find((j) => j.id === selectedId) ?? null;
-  const detail = usePoll<Detail>(selectedId ? `/api/jobs/${selectedId}` : null);
+  const detail = usePoll<Detail>(selectedId ? `/api/jobs/${selectedId}` : null, refreshKey);
+
+  const revealJob = (jobId: string) => {
+    setPicked(jobId);
+    refresh();
+    setTimeout(() => document.getElementById("jobs")?.scrollIntoView({ behavior: "smooth", block: "start" }), 700);
+  };
   const d = dash.data;
 
   return (
@@ -96,8 +108,13 @@ export function Dashboard() {
             <AgentCards agents={d.agents} selectedAgentId={selectedJob?.winner?.agentId ?? null} selectedJobId={selectedJob?.winner ? selectedId : null} />
           </section>
 
+          <section id="request" className="mt-20 scroll-mt-6" aria-labelledby="request-h">
+            <SectionHead index="04" kicker="Request execution" title={<span id="request-h">New swap request</span>} />
+            <CreateSwapRequest demoBuyerAddress={d.buyer.evmAddress} token={operatorToken} onTokenChange={setOperatorToken} onCreated={revealJob} />
+          </section>
+
           <section id="jobs" className="mt-20 scroll-mt-6" aria-labelledby="ledger-h">
-            <SectionHead index="04" kicker="Execution ledger" title={<span id="ledger-h">Jobs</span>} aside={<span className="label num">{jobs.length} recorded</span>} />
+            <SectionHead index="05" kicker="Execution ledger" title={<span id="ledger-h">Jobs</span>} aside={<span className="label num">{jobs.length} recorded</span>} />
             <div className="grid gap-8 xl:grid-cols-[300px_minmax(0,1fr)] xl:gap-12">
               <nav aria-label="Job history" className="min-w-0 xl:sticky xl:top-6 xl:self-start">
                 <div className="label mb-2">History · newest first</div>
@@ -105,7 +122,10 @@ export function Dashboard() {
               </nav>
               <div className="min-w-0">
                 {detail.data && detail.data.job?.id === selectedId ? (
-                  <JobDetail detail={detail.data} />
+                  <>
+                    <ExecutionControls key={detail.data.job.id} detail={detail.data} token={operatorToken} onUpdated={refresh} />
+                    <JobDetail detail={detail.data} />
+                  </>
                 ) : (
                   <p className="label py-10">{selectedId ? "Loading job…" : "No jobs yet."}</p>
                 )}

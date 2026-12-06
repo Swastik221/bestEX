@@ -6,6 +6,9 @@ import { getJobDetail } from "@/lib/jobs/view";
 import { createLivePorts } from "@/lib/orchestrator/live-ports";
 import { advanceJob, selectWinner } from "@/lib/orchestrator/orchestrator";
 
+/** Swap + receipt wait and x402 settlement + ledger confirmation can take tens of seconds. */
+export const maxDuration = 60;
+
 /**
  * Runs the next lifecycle step. SPENDS REAL FUNDS at SELECTED (the agent's swap
  * on Unichain Sepolia) and SETTLING (the buyer's x402 USDC payment on Hedera).

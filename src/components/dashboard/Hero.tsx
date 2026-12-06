@@ -27,6 +27,12 @@ export function Hero() {
             <p className="mt-6 max-w-[34ch] text-[19px] leading-snug text-fg/90 sm:text-[21px]">
               Autonomous agents compete to execute swaps. BestEx selects, verifies and settles the best execution.
             </p>
+            <a
+              href="#request"
+              className="num mt-7 inline-flex items-center gap-3 bg-orange px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-black transition-colors hover:bg-fg"
+            >
+              Request a swap <span aria-hidden>↓</span>
+            </a>
           </MotionReveal>
         </div>
         <MotionReveal i={6} delay={200}>
